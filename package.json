@@ -1,0 +1,55 @@
+{
+  "name": "bangla-slug",
+  "version": "1.0.0",
+  "description": "Turn Bangla (Bengali) text into clean, readable URL slugs. Zero dependencies, TypeScript, ESM + CJS.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node init && tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "keywords": [
+    "bangla",
+    "bengali",
+    "bangladesh",
+    "slug",
+    "slugify",
+    "transliteration",
+    "url",
+    "seo",
+    "\u09ac\u09be\u0982\u09b2\u09be"
+  ],
+  "author": "Hamim",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14"
+  },
+  "devDependencies": {
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2",
+    "tsup": "^9.0.0",
+    "typescript": "5.9",
+    "vitest": "^5.1.1"
+  }
+}
